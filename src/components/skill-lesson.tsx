@@ -19,13 +19,11 @@ const CHANNELS = [
 type Channel = (typeof CHANNELS)[number]["id"];
 type Studio = "watch" | "with" | "turn";
 
-export function SkillLesson({ skill, compact = false }: { skill: Skill; compact?: boolean }) {
-  const [open, setOpen] = useState<Channel[]>(
-    compact ? ["cue", "steps"] : ["cue", "steps", "diagram", "photo", "voice"],
-  );
-  const [studio, setStudio] = useState<Studio>(compact ? "turn" : "watch");
+export function SkillLesson({ skill }: { skill: Skill }) {
+  const [open, setOpen] = useState<Channel[]>(["cue", "steps", "diagram", "photo", "voice"]);
+  const [studio, setStudio] = useState<Studio>("watch");
   const [stepIndex, setStepIndex] = useState(0);
-  const [oneAtATime, setOneAtATime] = useState(!compact);
+  const [oneAtATime, setOneAtATime] = useState(true);
 
   function toggle(id: Channel) {
     setOpen((prev) => (prev.includes(id) ? prev.filter((x) => x !== id) : [...prev, id]));
@@ -45,35 +43,31 @@ export function SkillLesson({ skill, compact = false }: { skill: Skill; compact?
 
   return (
     <div className="space-y-4">
-      {!compact ? (
-        <>
-          <p className="text-sm text-muted">
-            Pick a studio, then any channel. Skip the rest. {NYX.name} will not rush you. Pain is a stop.
-          </p>
-          <div className="grid grid-cols-3 gap-2">
-            {(
-              [
-                ["watch", "Watch me"],
-                ["with", "With Nyx"],
-                ["turn", "Your turn"],
-              ] as const
-            ).map(([id, label]) => (
-              <button
-                key={id}
-                type="button"
-                onClick={() => pickStudio(id)}
-                className={`min-h-11 rounded-2xl border text-sm ${
-                  studio === id ? "border-copper bg-copper/15 text-copper-2" : "border-line text-muted"
-                }`}
-              >
-                {label}
-              </button>
-            ))}
-          </div>
-        </>
-      ) : null}
+      <p className="text-sm text-muted">
+        Pick a studio, then any channel. Skip the rest. {NYX.name} will not rush you. Pain is a stop.
+      </p>
+      <div className="grid grid-cols-3 gap-2">
+        {(
+          [
+            ["watch", "Watch me"],
+            ["with", "With Nyx"],
+            ["turn", "Your turn"],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            onClick={() => pickStudio(id)}
+            className={`min-h-11 rounded-2xl border text-sm ${
+              studio === id ? "border-copper bg-copper/15 text-copper-2" : "border-line text-muted"
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
 
-      {skill.firstThen && !compact ? (
+      {skill.firstThen ? (
         <p className="rounded-3xl border border-line bg-bg-2 px-4 py-3 text-sm">
           <span className="text-muted">First </span>
           {skill.firstThen.first}
@@ -187,13 +181,11 @@ export function SkillLesson({ skill, compact = false }: { skill: Skill; compact?
         </video>
       ) : null}
 
-      {!compact ? (
-        <section className="rounded-3xl border border-line bg-surface p-5">
-          <h2 className="text-sm uppercase tracking-[0.16em] text-copper">Your turn</h2>
-          <p className="mt-2 text-sm">{practice}</p>
-          <p className="mt-3 text-sm text-copper-2">You can move on when: {passWhen}</p>
-        </section>
-      ) : null}
+      <section className="rounded-3xl border border-line bg-surface p-5">
+        <h2 className="text-sm uppercase tracking-[0.16em] text-copper">Your turn</h2>
+        <p className="mt-2 text-sm">{practice}</p>
+        <p className="mt-3 text-sm text-copper-2">You can move on when: {passWhen}</p>
+      </section>
 
       <details className="rounded-3xl border border-line bg-surface p-4 text-sm">
         <summary className="cursor-pointer text-muted">Watch-fors and safety</summary>
