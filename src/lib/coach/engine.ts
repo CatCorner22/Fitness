@@ -46,7 +46,7 @@ function deloadLine(reason: string, deload: boolean, persona: Persona) {
     : `Listen carefully: I will not tell you to train through a broken body. ${reason} Take the deload like a professional. Cowards skip recovery and then wonder why they stay weak.`;
 }
 
-function scientistVoice(input: CoachCtx, profile: ProfileRow, question?: string) {
+function scientistVoice(input: CoachCtx, profile: ProfileRow, question: string) {
   const lines: string[] = [];
   lines.push(
     `Scientist mode. You are on ${input.program?.name ?? "no program yet"}, week ${profile.currentWeek}, ${profile.sessionMinutes}-minute sessions.`,
@@ -68,15 +68,11 @@ function scientistVoice(input: CoachCtx, profile: ProfileRow, question?: string)
   if (isLowEnergy(input.checkin?.fatigue)) {
     lines.push("Today's energy is low. Keep every listed drill. Cut RPE, not the list. Do not chase RPE 9.");
   }
-  lines.push(
-    question
-      ? answerQuestion(question, input, profile, "scientist")
-      : "Log today's session honestly. The progression math only works if RPE is real.",
-  );
+  lines.push(answerQuestion(question, input, profile, "scientist"));
   return lines.join("\n\n");
 }
 
-function garanimalVoice(input: CoachCtx, profile: ProfileRow, question?: string) {
+function garanimalVoice(input: CoachCtx, profile: ProfileRow, question: string) {
   const lines: string[] = [];
   lines.push("GARANIMAL MODE. Soft living is optional. Showing up is not.");
   if (input.deload.deload) {
@@ -95,11 +91,7 @@ function garanimalVoice(input: CoachCtx, profile: ProfileRow, question?: string)
       "You marked energy low. We do not play hero with joints. Every listed drill still happens — lighter, slower, honest RPE. Calluses over excuses — not bone spurs over ego.",
     );
   }
-  lines.push(
-    question
-      ? answerQuestion(question, input, profile, "garanimal")
-      : "Start the workout. Log every set. If you want a hug, turn Garanimal off.",
-  );
+  lines.push(answerQuestion(question, input, profile, "garanimal"));
   return lines.join("\n\n");
 }
 
@@ -276,7 +268,7 @@ function average(values: (number | null)[]) {
   return (nums.reduce((a, b) => a + b, 0) / nums.length).toFixed(1);
 }
 
-export function generateCoachReply(userId: string, profile: ProfileRow, question?: string) {
+export function generateCoachReply(userId: string, profile: ProfileRow, question: string) {
   const ctx = coachContext(userId, profile);
   return profile.persona === "garanimal"
     ? garanimalVoice(ctx, profile, question)
