@@ -520,11 +520,6 @@ export const MEAL_PLAN_TEMPLATES: MealPlanTemplate[] = [
   },
 ];
 
-/** Food ids that a template uses, deduplicated. */
-export function templateFoodIds(template: MealPlanTemplate) {
-  return [...new Set(template.items.map((i) => i.foodId))];
-}
-
 /** A template fits a dietary pattern when every food in it does. */
 export function templateFitsPattern(template: MealPlanTemplate, pattern: DietaryPattern) {
   return template.items.every((item) => {
